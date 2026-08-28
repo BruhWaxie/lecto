@@ -1,0 +1,397 @@
+.heading {
+  font-family: "Abhaya Libre", serif;
+  font-weight: 800;
+  font-style: normal;
+  mix-blend-mode: difference;
+}
+
+* {
+    font-family: "Lexend", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    cursor: none !important;
+}
+
+html {
+  scrollbar-width: none;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #27C840;
+    min-height: 100vh;
+    height: 2000px;
+    overflow-x: hidden;
+}
+
+.progress-bar {
+    position: absolute;
+    display: flex;
+    top: calc(50% - 60px);
+    justify-self: center;
+}
+
+.progress-bar svg {
+    height: 60px;
+    width: auto;
+}
+
+.progress-bar svg g path {
+    fill: none;
+    stroke: black;
+    stroke-width: 0.5px;
+    stroke-linecap:"round";
+    stroke-linejoin:"round";
+    stroke-dasharray: 1000px;
+    stroke-dashoffset: 1000px;
+
+    animation: logo-loading 3s ease-in-out forwards;
+}
+
+@keyframes logo-loading {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.progress-bar.hidden {
+  display: none;
+}
+
+nav {
+  padding: 32px;
+  position: fixed;
+  z-index: 999;
+}
+
+nav .logo svg {
+  mix-blend-mode: difference;
+}
+
+main {
+  display: none;
+  justify-self: center;
+  justify-content: center;
+  align-items: center;
+  width: calc(100vw - 32px);
+  height: calc(100vh - 32px);
+  background: #fff;
+  position: fixed;
+  top: 16px;
+  border-radius: 15px;
+  animation: pop-up-main 0.75s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+  position: fixed;
+  overflow: hidden;
+  flex-direction: column;
+  z-index: -2;
+}
+
+@keyframes pop-up-main {
+  from {
+    transform: scale(0) rotate(20deg);
+  } to {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+#cursor {
+  position: fixed;
+  z-index: 2000;
+  width: 20px;
+  
+  /* Додаємо ці рядки: */
+  pointer-events: none; /* Пропускає кліки крізь картинку */
+  transform-origin: center center; /* Обертання навколо центру курсора */
+  transition: transform 0.15s ease-out; /* Робить зміну кута (і повернення до 0) дуже плавною */
+}
+
+#cursor.hidden {
+  display: none;
+}
+
+.lecto-text-bg {
+  font-family: 'Contrail One', sans-serif;
+  font-size: 400px;
+  color: white;
+  text-underline-position: unset;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  margin-left: -50%;
+  box-sizing: border-box;
+  -webkit-text-stroke: 1px #00FF87;
+}
+
+.bg {
+  position: absolute;
+  display: flex;
+  top: 0;
+  gap: 8px;
+  z-index: -999;
+}
+
+.lecto-text-bg::before {
+  content: '';
+  display: block;
+  height: 0;
+  margin-top: -0.2em; /* Adjust this value based on your specific font */
+}
+
+main .heading {
+  font-size: 64px;
+  width: 550px;
+  text-align: center;
+  z-index: 1;
+}
+
+.highlight {
+  position: relative;
+  text-decoration: underline dotted;
+  mix-blend-mode: normal;
+}
+
+.highlight::after {
+  content: '';
+  position: absolute;
+  width: 110%;
+  height: 80%;
+  background: #27C840;
+  margin-left: -105%;
+  z-index: -1;
+  transform: rotate(3deg);
+  mix-blend-mode: normal;
+}
+
+@keyframes text-flow {
+  from {
+    opacity: 0;
+    padding-bottom: 50px;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    padding-bottom: 0;
+    filter: blur(0px);
+  }
+}
+
+.bg {
+  position: absolute;
+  display: flex;
+  flex-direction: column; /* Щоб рядки йшли один під одним */
+  top: 0;
+  gap: 8px;
+  z-index: -999;
+  width: 100vw; /* Займаємо всю ширину екрана */
+  overflow: hidden; /* Приховуємо те, що виходить за межі екрана */
+}
+
+/* Налаштування для кожного рядка */
+.row {
+  display: flex;
+  white-space: nowrap;
+  width: max-content; /* Щоб контейнер був таким же широким, як і всі слова разом */
+}
+
+/* Індивідуальні налаштування швидкості та напрямку для кожного з трьох рядків */
+.bg .row:nth-child(1) {
+  animation: scrollLeft 45s linear infinite;
+}
+
+.bg .row:nth-child(2) {
+  animation: scrollRight 120s linear infinite; /* Середній рядок рухається швидше (менше секунд) */
+}
+
+.bg .row:nth-child(3) {
+  animation: scrollRight 45s linear infinite;
+}
+
+/* Ключові кадри для прокрутки вліво */
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); } 
+}
+
+/* Ключові кадри для прокрутки вправо */
+@keyframes scrollRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.scroll-text {
+  display: flex;
+  position: fixed;
+  bottom: 24px;
+  justify-self: center;
+  align-items: center;
+  gap: 4px;
+  text-transform: uppercase;
+  mix-blend-mode: difference;
+  color: white;
+  width: max-content;
+  
+  /* Анімація триває 0.5s, стартує через 0.75s, використовує fill-mode: both */
+  animation: text-flow 0.75s ease-in-out 0.75s both;
+  transition: 0.25s bottom ease-in-out;
+}
+
+.scroll-text.scrolled {
+  bottom: -48px;
+}
+
+.lecto-text-bg {
+  font-family: 'Contrail One', sans-serif;
+  font-size: 400px;
+  color: white;
+  text-underline-position: unset;
+  padding: 0;
+  margin: 0; /* Видалили margin-left: -50% */
+  line-height: 1;
+  box-sizing: border-box;
+  -webkit-text-stroke: 1px #00FF87;
+  padding-right: 30px; /* Додаємо невеликий відступ між словами, щоб вони не злипалися */
+}
+
+nav {
+  padding: 32px;
+  position: fixed;
+  z-index: 999;
+  mix-blend-mode: difference; /* Переносимо ефект сюди! */
+}
+
+nav .logo svg path {
+  fill: white !important; /* Робимо сам логотип білим */
+}
+
+.cursor-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  border-radius: 15px;
+  border: #00FF87 3px solid;
+}
+
+.cursor-img {
+  position: absolute; /*[cite: 3] */
+  top: 0; /*[cite: 3] */
+  left: 0; /*[cite: 3] */
+  width: 200px; /*[cite: 3] */
+  border-radius: 15px; /*[cite: 3] */
+  border: #00FF87 3px solid; /*[cite: 3] */
+  z-index: -1;
+  
+  /* Нові властивості: */
+  pointer-events: none; /* Щоб згенеровані фото не перекривали події миші для нових фото */
+  transition: transform 2.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease; 
+  transform: translateY(0);
+}
+
+/* Ефект ковзання (glide) після появи */
+.cursor-img.glide {
+  transform: translateY(-40px); /* Фотографія трохи "спливає" вгору */
+}
+
+/* Ефект плавного зникнення перед видаленням */
+.cursor-img.fade-out {
+  opacity: 0;
+}
+
+/* Робимо заголовок та кнопку вищими за шаром (z-index) */
+main .heading,
+.contact-us {
+  position: relative;
+  z-index: 10;
+}
+
+/* Оновлений клас для фотографій */
+.cursor-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  border-radius: 15px;
+  border: #00FF87 3px solid;
+  pointer-events: none;
+  
+  z-index: 2; /* Знаходиться під текстом (10), але над фоновим текстом lecto */
+  
+  transition: transform 2.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease; 
+  transform: translateY(0);
+}
+
+.cursor-img.glide {
+  transform: translateY(-40px);
+}
+
+.cursor-img.fade-out {
+  opacity: 0;
+}
+
+.invert-text {
+  color: white;
+  font-family: "Abhaya Libre", serif;
+  font-weight: 700;
+  mix-blend-mode: difference;
+}
+
+.foreground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #A3F85A;
+  z-index: 2000;
+  opacity: 0;
+}
+
+.imgp-1, .imgp-2, .imgp-3 {
+  height: 335px;
+}
+.imgp-4 {height: 270px;}
+.imgp-5 { height: 350px }
+.imgp-6 { height: 325px }
+
+
+.pal-imgs {
+  display: flex;
+  gap: 0;
+  flex-direction: column;
+}
+
+.upper-imgs {
+  display: flex;
+  align-items: flex-end;
+}
+
+.btm-imgs {
+  display: flex;
+  justify-content: center;
+}
+
+.image-pallette {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.palette-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lecto-handwriting {
+  position: absolute;
+  display: flex;
+  align-self: center;
+  justify-self: center;
+}
